@@ -45,7 +45,7 @@ li { margin-bottom:6px; }
 <p>To work out which program each folder belongs to, FolderTrace reads, on your PC only:</p>
 <ul>
 <li>The names, sizes, and dates of folders and files in AppData and Program Files.</li>
-<li>Windows' list of installed programs, Microsoft Store apps, services, startup items, and shortcuts.</li>
+<li>Windows' list of installed programs, Microsoft Store apps, services, startup items, scheduled tasks, and shortcuts. When a service or scheduled task starts a script, FolderTrace reads that script to see which folders it uses.</li>
 <li>Windows' record of programs you've run, and the programs running right now.</li>
 <li>Who signed the programs in a folder (their digital signature) and the company name inside them. This is read from the files and isn't checked online.</li>
 <li>Game library information from Steam, Epic, GOG, Ubisoft Connect, the EA app, Riot, Battle.net, and the Xbox app that's already on your PC.</li>
@@ -54,7 +54,7 @@ li { margin-bottom:6px; }
 <p>It never opens browser data, passwords, or files in folders tied to logins, cookies, or sessions. For those folders it only adds up their size.</p>
 
 <h2>What stays on your PC</h2>
-<p>FolderTrace saves three things in its own folder: your Right and Wrong marks on its labels, a list of program folders it found on your drives, so it doesn't have to search every time, and a note that it has already asked you once for a rating, so it never asks again. It keeps a backup copy of the marks and the program list in case one gets damaged. Uninstalling FolderTrace may not remove this folder.</p>
+<p>FolderTrace saves four things in its own folder: your Right and Wrong marks on its labels, the folders you marked with I use this (with the date and the program files that were in them, so it can tell when they're gone), a list of program folders it found on your drives, so it doesn't have to search every time, and a note that it has already asked you once for a rating, so it never asks again. It keeps a backup copy of the marks and the program list in case one gets damaged. Uninstalling FolderTrace may not remove this folder.</p>
 <p>If you choose <strong>Save report</strong>, FolderTrace writes a CSV file where you pick. You decide who sees it.</p>
 
 <h2>Removing folders</h2>
