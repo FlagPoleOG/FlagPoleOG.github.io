@@ -11,4 +11,30 @@
   <url><loc>https://secondshift.software/guides/log-internet-outages-for-your-provider/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://secondshift.software/guides/is-it-safe-to-delete-appdata-folders/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://secondshift.software/about/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/packages/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/temp/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/crashdumps/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/virtualstore/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/connecteddevicesplatform/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/programs/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/olk/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/d3dscache/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/nvidia-dxcache/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/nvidia-glcache/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/package-cache/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/squirreltemp/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/cef/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/unrealengine/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/easyanticheat/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/defaultcompany/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/tslgame/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/factorygame/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/pal/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/pioneergame/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/discovery/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/fortnitegame/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/npm-cache/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/pip-cache/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/go-build/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>
