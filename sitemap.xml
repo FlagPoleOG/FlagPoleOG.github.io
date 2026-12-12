@@ -16,7 +16,7 @@
   <url><loc>https://secondshift.software/guides/why-is-appdata-so-big/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://secondshift.software/guides/leftover-files-after-uninstalling/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://secondshift.software/about/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://secondshift.software/appdata/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://secondshift.software/appdata/packages/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://secondshift.software/appdata/temp/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://secondshift.software/appdata/crashdumps/</loc><lastmod>2026-12-05</lastmod></url>
@@ -42,4 +42,31 @@
   <url><loc>https://secondshift.software/appdata/npm-cache/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://secondshift.software/appdata/pip-cache/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://secondshift.software/appdata/go-build/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/comms/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/elevateddiagnostics/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/placeholdertilelogofolder/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/publishers/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/cryptneturlcache/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/nvidia-computecache/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/battleye/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/unity/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/jxbrowser/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/discord/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/spotify/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/steam/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/epicgameslauncher/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/teams/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/overwolf/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/capcut/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/roblox/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/minecraft/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/squadgame/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/marvel/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/dungeoncrawler/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/docker/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/code/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/android/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/yarn/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/nuget/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/appdata/node-gyp/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
