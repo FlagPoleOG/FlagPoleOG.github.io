@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HitchTrace is a free beta Windows app for games that stutter even when FPS looks fine. It watches your PC while you play and points to the likely cause of each hitch.">
+<link rel="canonical" href="https://secondshift.software/hitchtrace/beta/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<title>HitchTrace free beta · Second Shift Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
+a { color:var(--amber); }
+header { border-bottom:1px solid var(--line); }
+.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
+.bar { padding-block:18px; }
+.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
+main { padding-block:44px 64px; }
+.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
+h1 { font:900 clamp(30px,5.5vw,48px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
+h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
+.tagline { font:500 15px/1.4 "IBM Plex Mono",Consolas,monospace; color:var(--text); margin:0 0 18px; }
+.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
+p, li { max-width:40em; }
+li { margin-bottom:8px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
+.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
+.card h2 { margin-top:0; }
+.card ul { margin:0 0 14px; padding-left:20px; }
+.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
+.small { color:var(--muted); font-size:15px; }
+.stamp { display:inline-block; font:500 12px/1 "IBM Plex Mono",Consolas,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber); border-radius:4px; padding:4px 7px; margin-bottom:14px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; padding-block:22px; }
+footer .wrap { display:flex; flex-direction:column; gap:6px; }
+@media (max-width:480px) { .wrap { padding-inline:12px; } }
+</style>
+<script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
+<main class="wrap">
+  <p class="label">HitchTrace · Free beta</p>
+  <h1>Your game stutters. HitchTrace looks for why.</h1>
+  <p class="tagline">Find the real cause. Fix the right thing.</p>
+  <p class="lede">For games that stutter even when your FPS looks fine. HitchTrace runs in the background while you play, catches each hitch, and points to the likely cause, such as a background app, disk activity, a driver, or a Windows setting.</p>
+  <span class="stamp">Beta planned for February 2027</span>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Reads frame timing from Windows and spots single frames that take far longer than the ones around them.</li>
+    <li>Records what your PC was doing at each hitch: other apps, disk, memory, graphics card and drivers.</li>
+    <li>Compares those moments with normal play and names the most likely cause in plain words, with a next step to try.</li>
+    <li>Says so plainly when your PC is simply at its limit for that game, instead of blaming something else.</li>
+    <li>Checks common settings that cause stutter, like the power plan, RAM running below its rated speed, background recording and a nearly full drive.</li>
+    <li>Saves a report for each game session so you can compare before and after a change.</li>
+  </ul>
+
+  <h2>What it won't do</h2>
+  <ul>
+    <li>It never changes anything on your PC. Every finding is a suggestion for you to try.</li>
+    <li>No scores, no "boost" button and no one-click tweaks.</li>
+    <li>It shows the likely cause and the evidence for it, not proof. Sometimes the honest answer is "not sure yet."</li>
+  </ul>
+
+  <h2>What's in the beta</h2>
+  <ul>
+    <li>The full app, free: hitch detection, likely causes, next steps, PC checks and saved reports.</li>
+    <li>A native Windows app with no browser engine inside, about 3 MB, light on CPU and memory.</li>
+    <li>No account, no ads and no subscription.</li>
+    <li>Nothing leaves your PC. Reports stay in HitchTrace's own folder. If sharing is ever added, it will be opt-in, with a privacy policy first.</li>
+  </ul>
+
+  <h2>Honest limits</h2>
+  <ul>
+    <li><strong>It needs admin rights.</strong> Windows only shares frame timing with apps running as administrator, so it asks when it starts.</li>
+    <li><strong>NVIDIA cards get the most detail.</strong> On AMD and Intel graphics it still catches hitches, but GPU temperature, power, clocks and throttling aren't read yet. I'm looking for testers with those cards.</li>
+    <li><strong>It has mostly been tested on one gaming PC so far.</strong> Some causes are well documented, others still need measuring on more PCs. That's what the beta is for.</li>
+    <li><strong>Some things it can't see:</strong> network lag and rubber-banding, your mouse's polling rate, and CPU temperature.</li>
+    <li><strong>Windows only, 64-bit.</strong></li>
+    <li>If the beta ships as a download rather than through the Microsoft Store, Windows may show a "Windows protected your PC" warning the first time you run it.</li>
+  </ul>
+
+  <!-- SIGNUP: works today by email (dev@secondshift.software already forwards).
+       PLACEHOLDER: to collect signups in a sheet instead, make a Google Form for the beta
+       (email, graphics card, CPU, games), then replace the mailto button below with the
+       form's link, or embed it the way /feedback/ does. -->
+  <div class="card" id="join">
+    <h2>Join the beta</h2>
+    <p>Send me an email and I'll let you know when the beta is ready to download. It helps a lot if you include:</p>
+    <ul>
+      <li>Your graphics card and CPU</li>
+      <li>Desktop or laptop</li>
+      <li>The games that stutter, and what it feels like</li>
+    </ul>
+    <p><a class="btn" href="mailto:dev@secondshift.software?subject=HitchTrace%20beta&amp;body=Graphics%20card%3A%0ACPU%3A%0ADesktop%20or%20laptop%3A%0AGames%20that%20stutter%3A%0AWhat%20it%20feels%20like%3A%0A">Email me to join</a></p>
+    <p class="small">Or write to <a href="mailto:dev@secondshift.software">dev@secondshift.software</a> with "HitchTrace beta" in the subject. I'll only use your email for the beta, and I read every message.</p>
+  </div>
+
+  <h2>Questions</h2>
+  <p><strong>Is it free?</strong> Yes, the beta is free. Later, catching hitches and seeing when they happened stays free. A paid version is planned that adds a deeper cause library, exact fix steps and comparing two sessions.</p>
+  <p><strong>Will it slow my game down?</strong> It's built to stay light because it runs the whole time you play. If you notice it costing frames, tell me, because that's a bug.</p>
+  <p><strong>Does it work with anti-cheat?</strong> Nothing is injected into the game. HitchTrace reads frame timing from Windows' own event tracing, the same source tools like PresentMon use. Still, let me know if a game ever complains.</p>
+  <p class="small">Want other updates too? <a href="https://ko-fi.com/SecondShiftSoftware">Follow Second Shift Software on Ko-fi</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Second Shift Software · A <a href="https://boltr.dev">Boltr</a> company</span>
+    <span><a href="/about/">About</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:contact@secondshift.software">contact@secondshift.software</a></span>
+    <span>This site counts visits with GoatCounter. No cookies, and nothing that identifies you.</span>
+  </div>
+</footer>
+</body>
+</html>
