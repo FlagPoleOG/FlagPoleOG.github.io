@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AppData can grow to many gigabytes. Here&#x27;s what usually fills it on Windows 10 and 11, what you can clear safely, and what to leave alone.">
+<link rel="canonical" href="https://secondshift.software/guides/why-is-appdata-so-big/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<title>Why is my AppData folder so big? What's using the space · Second Shift Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
+a { color:var(--amber); }
+header { border-bottom:1px solid var(--line); }
+.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
+.bar { padding-block:18px; }
+.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
+main { padding-block:44px 64px; }
+.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
+h1 { font:900 clamp(36px,6vw,56px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
+.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
+.form { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+.form iframe { display:block; width:100%; height:1100px; border:0; }
+.alt { color:var(--muted); font-size:15px; margin-top:18px; }
+.direct { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 24px; color:var(--muted); font-size:16px; }
+.direct a { text-decoration:none; }
+.direct a:hover { text-decoration:underline; }
+@media (max-width:480px) { .wrap { padding-inline:12px; } .form iframe { height:1250px; } }
+
+h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
+h1 { font-size:clamp(30px,5.5vw,48px); }
+p, li { max-width:40em; }
+li { margin-bottom:8px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
+.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
+.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
+code { font:500 15px "IBM Plex Mono",Consolas,monospace; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
+.list a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; text-decoration:none; color:var(--text); }
+.list a span { display:block; color:var(--muted); font-size:15px; margin-top:4px; }
+.label a { color:inherit; text-decoration:none; }
+</style>
+<script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
+<main class="wrap">
+  <p class="label"><a href="/guides/">Guide</a></p>
+  <h1>Why is my AppData folder so big?</h1>
+
+  <p class="lede">AppData grows quietly. Browsers, game launchers, chat apps, graphics drivers and programs you removed years ago all keep files there. Most of the space usually sits in a handful of folders, so find those first.</p>
+  <h2>Find the big folders first</h2>
+  <ol>
+    <li>Press Windows key + R, type <code>%localappdata%</code> and press Enter. This opens AppData\Local, which is usually the biggest part.</li>
+    <li>File Explorer doesn't show folder sizes in its list. Right-click a folder and choose Properties to see how much it holds.</li>
+    <li>Check <code>%appdata%</code> (Roaming) the same way. LocalLow sits next to them in your AppData folder, and some games keep large files there.</li>
+  </ol>
+  <p>Checking folders one at a time is slow, so start with Local and the biggest folders you recognize.</p>
+  <h2>What usually takes the space</h2>
+  <ul>
+    <li><strong>Temp.</strong> Installers and apps leave files here and don't always clean up. It's safe to clear. See <a href="/appdata/temp/">Temp</a>.</li>
+    <li><strong>Graphics shader caches.</strong> <a href="/appdata/nvidia-dxcache/">NVIDIA\DXCache</a>, <a href="/appdata/nvidia-glcache/">NVIDIA\GLCache</a> and <a href="/appdata/d3dscache/">D3DSCache</a> are safe to clear and rebuild themselves. Games may load a little slower the first time afterwards.</li>
+    <li><strong>Browser data.</strong> Chrome and Edge keep your profile in a User Data folder under Local: bookmarks, history, saved sign-ins and the cache. Don't delete that folder. Clear the cache from the browser's own settings instead, under Clear browsing data.</li>
+    <li><strong>Store apps.</strong> <a href="/appdata/packages/">Packages</a> holds the data for Microsoft Store apps. Leave it alone and uninstall the app from Settings if you want the space back.</li>
+    <li><strong>Crash reports and installer leftovers.</strong> <a href="/appdata/crashdumps/">CrashDumps</a> and <a href="/appdata/squirreltemp/">SquirrelTemp</a> are safe to clear. <a href="/appdata/package-cache/">Package Cache</a> is not, because programs need it to repair or uninstall.</li>
+    <li><strong>Developer caches.</strong> <a href="/appdata/npm-cache/">npm-cache</a>, <a href="/appdata/pip-cache/">pip</a> and <a href="/appdata/go-build/">go-build</a> are safe to clear if you code. They fill back up as you work.</li>
+    <li><strong>Leftovers.</strong> Folders from programs and games you uninstalled. These are often the biggest surprise, and nothing on your PC uses them anymore.</li>
+  </ul>
+  <p>Don't know a folder's name? Look it up in the <a href="/appdata/">AppData folder lookup</a>.</p>
+  <h2>Use Windows' own cleanup first</h2>
+  <p>Open Settings, then System, then Storage, then Cleanup recommendations. It offers temporary files, large or unused files and unused apps. Storage Sense, on the same Storage page, can clear temporary files for you on a schedule.</p>
+  <h2>What not to do</h2>
+  <ul>
+    <li>Don't delete the whole AppData folder, or all of Local or Roaming. Every program keeps its settings there, and many will break or reset.</li>
+    <li>Don't delete folders from Windows or your drivers, such as Microsoft, NVIDIA, AMD or Intel, unless you know exactly what they are.</li>
+    <li>When you're not sure, move the folder to your desktop instead of deleting it. If nothing breaks after a few days, delete it then.</li>
+  </ul>
+<div class="card"><p>FolderTrace lists every AppData folder with its size, says which program it belongs to, and labels it In use, Likely leftover or Not sure, with the evidence behind each label. Sort by size to see the big ones first. Folders you delete go to the Recycle Bin. It's free on the Microsoft Store.</p><p><a class="btn" href="https://apps.microsoft.com/detail/9NG4J9PKM2WC">Get FolderTrace</a></p></div>
+  <h2>Related guides</h2>
+  <div class="list"><a href="/guides/leftover-files-after-uninstalling/">How to find leftover files after uninstalling a program<span>Where uninstallers leave folders behind.</span></a><a href="/guides/is-it-safe-to-delete-appdata-folders/">Is it safe to delete AppData folders?<span>What each folder is and how to tell a leftover.</span></a></div>
+</main>
+</body>
+</html>

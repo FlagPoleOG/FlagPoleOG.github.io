@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Uninstalling a program on Windows often leaves folders behind in AppData, ProgramData and Program Files. Where to look and how to remove them safely.">
+<link rel="canonical" href="https://secondshift.software/guides/leftover-files-after-uninstalling/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<title>How to find leftover files after uninstalling a program on Windows · Second Shift Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
+a { color:var(--amber); }
+header { border-bottom:1px solid var(--line); }
+.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
+.bar { padding-block:18px; }
+.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
+main { padding-block:44px 64px; }
+.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
+h1 { font:900 clamp(36px,6vw,56px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
+.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
+.form { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+.form iframe { display:block; width:100%; height:1100px; border:0; }
+.alt { color:var(--muted); font-size:15px; margin-top:18px; }
+.direct { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 24px; color:var(--muted); font-size:16px; }
+.direct a { text-decoration:none; }
+.direct a:hover { text-decoration:underline; }
+@media (max-width:480px) { .wrap { padding-inline:12px; } .form iframe { height:1250px; } }
+
+h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
+h1 { font-size:clamp(30px,5.5vw,48px); }
+p, li { max-width:40em; }
+li { margin-bottom:8px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
+.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
+.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
+code { font:500 15px "IBM Plex Mono",Consolas,monospace; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
+.list a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; text-decoration:none; color:var(--text); }
+.list a span { display:block; color:var(--muted); font-size:15px; margin-top:4px; }
+.label a { color:inherit; text-decoration:none; }
+</style>
+<script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
+<main class="wrap">
+  <p class="label"><a href="/guides/">Guide</a></p>
+  <h1>How to find leftover files after uninstalling a program</h1>
+
+  <p class="lede">Most uninstallers remove the program but leave its settings, caches and logs behind. Often that's on purpose, so a reinstall keeps your settings. Over a few years the leftovers add up.</p>
+  <h2>Uninstall the normal way first</h2>
+  <p>Open Settings, then Apps, then Installed apps. Find the program, select the three dots next to it, and choose Uninstall. A few older programs only uninstall from Control Panel, under Programs and Features. Games from Steam or another launcher uninstall best from the launcher.</p>
+  <h2>Where leftovers hide</h2>
+  <p>Press Windows key + R, type each of these and press Enter:</p>
+  <ul>
+    <li><code>%appdata%</code> opens Roaming. Programs keep settings here.</li>
+    <li><code>%localappdata%</code> opens Local. Caches, logs and sometimes whole programs live here. Some apps install into <a href="/appdata/programs/">Local\Programs</a>.</li>
+    <li>LocalLow is next to Local and Roaming. Many games keep their data here, often under the studio's name.</li>
+    <li><code>%programdata%</code> opens ProgramData, a hidden folder shared by every account on the PC.</li>
+    <li><code>C:\Program Files</code> and <code>C:\Program Files (x86)</code> sometimes keep a folder with a few files in it after the uninstall.</li>
+  </ul>
+  <p>Game saves can also sit in Documents\My Games or in Saved Games in your user folder.</p>
+  <h2>Why the names don't match</h2>
+  <p>Leftover folders are often named after the company instead of the program, or after a game's internal name. PUBG keeps its files in <a href="/appdata/tslgame/">TslGame</a>, Palworld in <a href="/appdata/pal/">Pal</a>, and Unity games with no company set use <a href="/appdata/defaultcompany/">DefaultCompany</a>. The <a href="/appdata/">AppData folder lookup</a> covers the common ones.</p>
+  <h2>Remove them safely</h2>
+  <ol>
+    <li>Make sure the program really is gone. Check Installed apps again, because some programs install under a different name than the one you know.</li>
+    <li>Check what's inside. Leftovers can hold game saves, sign-ins or license files you may want if you ever reinstall.</li>
+    <li>Move the folder to your desktop instead of deleting it.</li>
+    <li>Use the PC for a few days. If nothing breaks, delete it.</li>
+  </ol>
+  <h2>What to leave alone</h2>
+  <ul>
+    <li>Folders from Windows, Microsoft or your drivers.</li>
+    <li>The Windows\Installer folder. Programs need it to update and uninstall.</li>
+    <li>The registry. Leftover registry entries take almost no space, and a wrong delete can break other programs.</li>
+  </ul>
+<div class="card"><p>FolderTrace checks AppData and Program Files against what's installed, your game libraries and the programs Windows remembers you running. It labels each folder In use, Likely leftover or Not sure, shows the evidence, and warns you when a folder may hold game saves or sign-ins. It's free on the Microsoft Store.</p><p><a class="btn" href="https://apps.microsoft.com/detail/9NG4J9PKM2WC">Get FolderTrace</a></p></div>
+  <h2>Related guides</h2>
+  <div class="list"><a href="/guides/why-is-appdata-so-big/">Why is my AppData folder so big?<span>What usually fills it and what you can clear.</span></a><a href="/guides/is-it-safe-to-delete-appdata-folders/">Is it safe to delete AppData folders?<span>What each folder is and how to tell a leftover.</span></a></div>
+</main>
+</body>
+</html>
