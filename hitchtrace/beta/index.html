@@ -38,6 +38,7 @@ li { margin-bottom:8px; }
 .signup .row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
 .signup input { flex:1 1 220px; min-width:0; font:inherit; font-size:16px; color:var(--text); background:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
 .signup input:focus { outline:2px solid var(--amber); outline-offset:1px; border-color:var(--amber); }
+.signup .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 .signup .btn { border:0; font:inherit; font-weight:600; cursor:pointer; }
 .btn:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
 .small { color:var(--muted); font-size:15px; }
@@ -92,23 +93,21 @@ footer .wrap { display:flex; flex-direction:column; gap:6px; }
     <li>If the beta ships as a download rather than through the Microsoft Store, Windows may show a "Windows protected your PC" warning the first time you run it.</li>
   </ul>
 
-  <!-- SIGNUP: the form below posts to a Google Form, so each email lands in that form's
-       responses (link them to a Google Sheet to pull the list).
-       PLACEHOLDER: make a Google Form with one short-answer question "Email", then
-       replace FORM_ID (the long id in the form's /d/e/.../viewform link) and ENTRY_ID
-       (the number from the form's "Get pre-filled link", entry.NNNN) below.
-       Until both are filled in, the form shows the email address instead. -->
+  <!-- SIGNUP: the box sends the email to the HitchTrace signup Worker (code in the private
+       HitchTrace repo, signup-worker/), which saves it to beta-emails.txt there.
+       PLACEHOLDER: after deploying the Worker, put its address in SIGNUP_URL in the script
+       at the bottom of this page. Until then the box shows the email address instead. -->
   <div class="card" id="join">
     <h2>Join the beta</h2>
     <p>Put in your email and I'll let you know when the beta is ready to download.</p>
-    <form id="signup" class="signup" action="https://docs.google.com/forms/d/e/FORM_ID/formResponse" method="POST" target="signup-sink">
+    <form id="signup" class="signup" novalidate>
       <label for="signup-email">Your email</label>
       <div class="row">
-        <input id="signup-email" type="email" name="entry.ENTRY_ID" required autocomplete="email" placeholder="you@example.com">
+        <input id="signup-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
         <button class="btn" type="submit">Join</button>
       </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     </form>
-    <iframe name="signup-sink" title="Signup" hidden></iframe>
     <p id="signup-msg" class="small" role="status" hidden></p>
     <p class="small">I'll only use your email for the beta: one note when it's ready and the odd update. No spam, and you can ask to be taken off any time at <a href="mailto:dev@secondshift.software">dev@secondshift.software</a>.</p>
   </div>
@@ -128,24 +127,34 @@ footer .wrap { display:flex; flex-direction:column; gap:6px; }
 </footer>
 <script>
 {
+  const SIGNUP_URL = 'SIGNUP_URL';
+  const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
   const f = document.getElementById('signup');
+  const input = document.getElementById('signup-email');
+  const btn = f.querySelector('button');
   const msg = document.getElementById('signup-msg');
-  const sink = document.querySelector('iframe[name="signup-sink"]');
-  let sent = false;
   const show = (t) => { msg.textContent = t; msg.hidden = false; };
-  f.addEventListener('submit', (e) => {
-    if (f.action.includes('FORM_ID') || f.querySelector('input').name.includes('ENTRY_ID')) {
-      e.preventDefault();
-      show('Signup isn\'t open yet. For now, email dev@secondshift.software with "HitchTrace beta" in the subject.');
-      return;
+  const valid = (e) => e.length <= 254 && EMAIL_RE.test(e) && !/\.\.|^\.|\.@/.test(e);
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!valid(email)) { show('That doesn\'t look like an email address. Check it and try again.'); input.focus(); return; }
+    if (!SIGNUP_URL.startsWith('https://')) { show('Signup isn\'t open yet. For now, email dev@secondshift.software with "HitchTrace beta" in the subject.'); return; }
+    btn.disabled = true;
+    try {
+      const r = await fetch(SIGNUP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, website: f.elements.website.value })
+      });
+      if (r.ok) { f.hidden = true; show('Thanks, you\'re on the list. I\'ll email you when the beta is ready.'); return; }
+      if (r.status === 400) show('That doesn\'t look like an email address. Check it and try again.');
+      else if (r.status === 429) show('Too many tries. Wait a minute and try again.');
+      else show('Something went wrong saving that. Try again later, or email dev@secondshift.software.');
+    } catch {
+      show('Couldn\'t reach the signup server. Try again later, or email dev@secondshift.software.');
     }
-    sent = true;
-    f.querySelector('button').disabled = true;
-  });
-  sink.addEventListener('load', () => {
-    if (!sent) return;
-    f.hidden = true;
-    show('Thanks, you\'re on the list. I\'ll email you when the beta is ready.');
+    btn.disabled = false;
   });
 }
 </script>
