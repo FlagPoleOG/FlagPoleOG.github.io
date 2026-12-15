@@ -34,6 +34,12 @@ li { margin-bottom:8px; }
 .card h2 { margin-top:0; }
 .card ul { margin:0 0 14px; padding-left:20px; }
 .btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
+.signup label { display:block; font-weight:600; margin-bottom:6px; }
+.signup .row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.signup input { flex:1 1 220px; min-width:0; font:inherit; font-size:16px; color:var(--text); background:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.signup input:focus { outline:2px solid var(--amber); outline-offset:1px; border-color:var(--amber); }
+.signup .btn { border:0; font:inherit; font-weight:600; cursor:pointer; }
+.btn:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
 .small { color:var(--muted); font-size:15px; }
 .stamp { display:inline-block; font:500 12px/1 "IBM Plex Mono",Consolas,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber); border-radius:4px; padding:4px 7px; margin-bottom:14px; }
 footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; padding-block:22px; }
@@ -86,20 +92,25 @@ footer .wrap { display:flex; flex-direction:column; gap:6px; }
     <li>If the beta ships as a download rather than through the Microsoft Store, Windows may show a "Windows protected your PC" warning the first time you run it.</li>
   </ul>
 
-  <!-- SIGNUP: works today by email (dev@secondshift.software already forwards).
-       PLACEHOLDER: to collect signups in a sheet instead, make a Google Form for the beta
-       (email, graphics card, CPU, games), then replace the mailto button below with the
-       form's link, or embed it the way /feedback/ does. -->
+  <!-- SIGNUP: the form below posts to a Google Form, so each email lands in that form's
+       responses (link them to a Google Sheet to pull the list).
+       PLACEHOLDER: make a Google Form with one short-answer question "Email", then
+       replace FORM_ID (the long id in the form's /d/e/.../viewform link) and ENTRY_ID
+       (the number from the form's "Get pre-filled link", entry.NNNN) below.
+       Until both are filled in, the form shows the email address instead. -->
   <div class="card" id="join">
     <h2>Join the beta</h2>
-    <p>Send me an email and I'll let you know when the beta is ready to download. It helps a lot if you include:</p>
-    <ul>
-      <li>Your graphics card and CPU</li>
-      <li>Desktop or laptop</li>
-      <li>The games that stutter, and what it feels like</li>
-    </ul>
-    <p><a class="btn" href="mailto:dev@secondshift.software?subject=HitchTrace%20beta&amp;body=Graphics%20card%3A%0ACPU%3A%0ADesktop%20or%20laptop%3A%0AGames%20that%20stutter%3A%0AWhat%20it%20feels%20like%3A%0A">Email me to join</a></p>
-    <p class="small">Or write to <a href="mailto:dev@secondshift.software">dev@secondshift.software</a> with "HitchTrace beta" in the subject. I'll only use your email for the beta, and I read every message.</p>
+    <p>Put in your email and I'll let you know when the beta is ready to download.</p>
+    <form id="signup" class="signup" action="https://docs.google.com/forms/d/e/FORM_ID/formResponse" method="POST" target="signup-sink">
+      <label for="signup-email">Your email</label>
+      <div class="row">
+        <input id="signup-email" type="email" name="entry.ENTRY_ID" required autocomplete="email" placeholder="you@example.com">
+        <button class="btn" type="submit">Join</button>
+      </div>
+    </form>
+    <iframe name="signup-sink" title="Signup" hidden></iframe>
+    <p id="signup-msg" class="small" role="status" hidden></p>
+    <p class="small">I'll only use your email for the beta: one note when it's ready and the odd update. No spam, and you can ask to be taken off any time at <a href="mailto:dev@secondshift.software">dev@secondshift.software</a>.</p>
   </div>
 
   <h2>Questions</h2>
@@ -115,5 +126,28 @@ footer .wrap { display:flex; flex-direction:column; gap:6px; }
     <span>This site counts visits with GoatCounter. No cookies, and nothing that identifies you.</span>
   </div>
 </footer>
+<script>
+{
+  const f = document.getElementById('signup');
+  const msg = document.getElementById('signup-msg');
+  const sink = document.querySelector('iframe[name="signup-sink"]');
+  let sent = false;
+  const show = (t) => { msg.textContent = t; msg.hidden = false; };
+  f.addEventListener('submit', (e) => {
+    if (f.action.includes('FORM_ID') || f.querySelector('input').name.includes('ENTRY_ID')) {
+      e.preventDefault();
+      show('Signup isn\'t open yet. For now, email dev@secondshift.software with "HitchTrace beta" in the subject.');
+      return;
+    }
+    sent = true;
+    f.querySelector('button').disabled = true;
+  });
+  sink.addEventListener('load', () => {
+    if (!sent) return;
+    f.hidden = true;
+    show('Thanks, you\'re on the list. I\'ll email you when the beta is ready.');
+  });
+}
+</script>
 </body>
 </html>
