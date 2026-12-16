@@ -93,10 +93,9 @@ footer .wrap { display:flex; flex-direction:column; gap:6px; }
     <li>If the beta ships as a download rather than through the Microsoft Store, Windows may show a "Windows protected your PC" warning the first time you run it.</li>
   </ul>
 
-  <!-- SIGNUP: the box sends the email to the HitchTrace signup Worker (code in the private
-       HitchTrace repo, signup-worker/), which saves it to beta-emails.txt there.
-       PLACEHOLDER: after deploying the Worker, put its address in SIGNUP_URL in the script
-       at the bottom of this page. Until then the box shows the email address instead. -->
+  <!-- SIGNUP: the box sends the email to the HitchTrace signup Worker
+       (https://hitchtrace-signup.youonapp.workers.dev, code in the private HitchTrace repo,
+       signup-worker/), which saves it in the Cloudflare D1 database hitchtrace-signups. -->
   <div class="card" id="join">
     <h2>Join the beta</h2>
     <p>Put in your email and I'll let you know when the beta is ready to download.</p>
@@ -127,7 +126,7 @@ footer .wrap { display:flex; flex-direction:column; gap:6px; }
 </footer>
 <script>
 {
-  const SIGNUP_URL = 'SIGNUP_URL';
+  const SIGNUP_URL = 'https://hitchtrace-signup.youonapp.workers.dev';
   const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
   const f = document.getElementById('signup');
   const input = document.getElementById('signup-email');
