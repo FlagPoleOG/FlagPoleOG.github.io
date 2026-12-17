@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shader compilation stutter happens when a game builds graphics code the first time an effect appears. Why it happens, how to tell it apart from other stutter and what helps.">
+<link rel="canonical" href="https://secondshift.software/guides/shader-compilation-stutter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<title>Shader compilation stutter: why games hitch the first time you see something · Second Shift Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
+a { color:var(--amber); }
+header { border-bottom:1px solid var(--line); }
+.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
+.bar { padding-block:18px; }
+.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
+main { padding-block:44px 64px; }
+.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
+h1 { font:900 clamp(36px,6vw,56px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
+.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
+.form { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+.form iframe { display:block; width:100%; height:1100px; border:0; }
+.alt { color:var(--muted); font-size:15px; margin-top:18px; }
+.direct { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 24px; color:var(--muted); font-size:16px; }
+.direct a { text-decoration:none; }
+.direct a:hover { text-decoration:underline; }
+@media (max-width:480px) { .wrap { padding-inline:12px; } .form iframe { height:1250px; } }
+
+h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
+h1 { font-size:clamp(30px,5.5vw,48px); }
+p, li { max-width:40em; }
+li { margin-bottom:8px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
+.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
+.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
+code { font:500 15px "IBM Plex Mono",Consolas,monospace; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
+.list a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; text-decoration:none; color:var(--text); }
+.list a span { display:block; color:var(--muted); font-size:15px; margin-top:4px; }
+.label a { color:inherit; text-decoration:none; }
+</style>
+<script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
+<main class="wrap">
+  <p class="label"><a href="/guides/">Guide</a></p>
+  <h1>Shader compilation stutter</h1>
+
+  <p class="lede">If a game hitches the first time you enter an area, cast a spell or see an explosion, and then runs smoothly the next time, you are most likely seeing shader compilation stutter.</p>
+  <h2>What a shader is</h2>
+  <p>Shaders are small programs that tell your graphics card how to draw surfaces, light and effects. Many games, especially DirectX 12 and Vulkan games, turn them into code for your exact graphics card and driver while you play. Building one can take long enough to delay a frame, and you feel that as a hitch.</p>
+  <h2>How to tell it is shader stutter</h2>
+  <ul>
+    <li>The hitch happens the first time something appears and not the second time.</li>
+    <li>It is worst right after a game update or a new graphics driver, because the saved shaders no longer match.</li>
+    <li>It gets better the longer you play the same areas.</li>
+  </ul>
+  <p>If the hitch comes back at a steady rhythm in the same place, it is probably something else. See <a href="/guides/game-stutters-every-few-seconds/">game stutters every few seconds</a>.</p>
+  <h2>What helps</h2>
+  <ul>
+    <li><strong>Let the game build its shaders.</strong> Many games show a shader step on the main menu after an update. Wait for it to finish before you start playing.</li>
+    <li><strong>Leave the shader cache alone.</strong> Windows and your graphics driver save built shaders so they don't need rebuilding. Clearing them, for example the <a href="/appdata/d3dscache/">D3DSCache</a> or <a href="/appdata/nvidia-dxcache/">NVIDIA DXCache</a> folders, frees space but brings the first-time stutter back. Clear them only to fix a broken cache.</li>
+    <li><strong>Give the cache room.</strong> NVIDIA's control panel has a shader cache size setting. If it is set very small, saved shaders get thrown out and rebuilt.</li>
+    <li><strong>Steam's shader pre-caching.</strong> On Steam, turning on shader pre-caching in settings lets Steam download or build some shaders before you play.</li>
+    <li><strong>Avoid updating drivers right before a session.</strong> A new driver usually means every game rebuilds its shaders.</li>
+  </ul>
+<div class="card"><p>HitchTrace watches your game while you play and lines up each hitch with what your PC was doing at that moment: CPU, GPU, memory, disk and the programs running in the background. It is in free beta for Windows.</p><p><a class="btn" href="/hitchtrace/beta/">Join the HitchTrace beta</a></p></div>
+  <h2>Related guides</h2>
+  <div class="list"><a href="/guides/game-stutters-every-few-seconds/">Game stutters every few seconds<span>Background programs, memory, drivers and heat.</span></a><a href="/appdata/d3dscache/">D3DSCache folder<span>What the DirectX shader cache is and whether to clear it.</span></a></div>
+</main>
+</body>
+</html>

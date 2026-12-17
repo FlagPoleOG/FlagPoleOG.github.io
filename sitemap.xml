@@ -70,4 +70,6 @@
   <url><loc>https://secondshift.software/appdata/yarn/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://secondshift.software/appdata/nuget/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://secondshift.software/appdata/node-gyp/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://secondshift.software/guides/game-stutters-every-few-seconds/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://secondshift.software/guides/shader-compilation-stutter/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
