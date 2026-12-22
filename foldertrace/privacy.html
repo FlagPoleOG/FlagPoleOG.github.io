@@ -37,7 +37,7 @@ li { margin-bottom:6px; }
 <main class="wrap">
 <p class="label">FolderTrace</p>
 <h1>Privacy policy</h1>
-<p class="date">Last updated: November 30, 2026</p>
+<p class="date">Last updated: December 22, 2026</p>
 
 <p>FolderTrace works entirely on your PC. It has no account, ads, analytics, or telemetry, and it never connects to the internet on its own. The only exception is a link you click yourself, described under Links. Second Shift Software doesn't receive anything from the app.</p>
 
@@ -47,7 +47,7 @@ li { margin-bottom:6px; }
 <li>The names, sizes, and dates of folders and files in AppData and Program Files.</li>
 <li>Windows' list of installed programs, Microsoft Store apps, services, startup items, scheduled tasks, shortcuts, user Programs folders, and tools on your PATH. When a service or scheduled task starts a script, FolderTrace reads that script to see which folders it uses.</li>
 <li>Windows' record of programs you've run, and the programs running right now.</li>
-<li>Who signed the programs in a folder (their digital signature) and the company name inside them. This is read from the files and isn't checked online.</li>
+<li>Who signed the programs in a folder (their digital signature), and the name, company, and description stored inside them. FolderTrace may also read these from the installed program a folder belongs to, to tell what kind of app it is. This is read from the files and isn't checked online. App names are compared with a list that's built into FolderTrace, so nothing is looked up online.</li>
 <li>Game library information from Steam, Epic, GOG, Ubisoft Connect, the EA app, Riot, Battle.net, and the Xbox app that's already on your PC.</li>
 <li>Small log, crash, and settings files that may say which program made a folder.</li>
 </ul>
@@ -58,7 +58,7 @@ li { margin-bottom:6px; }
 <p>If you choose <strong>Save report</strong>, FolderTrace writes a CSV file where you pick. You decide who sees it.</p>
 
 <h2>Removing folders</h2>
-<p>FolderTrace only removes folders you check and confirm, and it moves them to the Recycle Bin so you can restore them. Scanning never changes anything.</p>
+<p>FolderTrace only removes folders you check and confirm, and it moves them to the Recycle Bin so you can restore them. Afterward it reads the Recycle Bin's records to confirm the folders are there. If Windows can't put one there, Windows may offer to delete it for good, and FolderTrace tells you if that happened. Scanning never changes anything.</p>
 
 <h2>Links</h2>
 <p>The "..." menu has three links:</p>
