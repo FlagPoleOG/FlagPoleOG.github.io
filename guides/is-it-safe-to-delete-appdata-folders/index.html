@@ -3,86 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="What the AppData folders are, which ones are safe to clear, and how to tell whether a folder is a leftover from a program you removed.">
+<title>Is it safe to delete AppData folders?</title>
+<meta name="description" content="Some AppData folders are safe to delete and some hold your saves and sign-ins. What&#x27;s safe to clear, what to leave alone, and how to check first.">
 <link rel="canonical" href="https://secondshift.software/guides/is-it-safe-to-delete-appdata-folders/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<title>Is it safe to delete AppData folders? · Second Shift Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
-a { color:var(--amber); }
-header { border-bottom:1px solid var(--line); }
-.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
-.bar { padding-block:18px; }
-.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
-main { padding-block:44px 64px; }
-.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
-h1 { font:900 clamp(36px,6vw,56px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
-.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
-.form { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
-.form iframe { display:block; width:100%; height:1100px; border:0; }
-.alt { color:var(--muted); font-size:15px; margin-top:18px; }
-.direct { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 24px; color:var(--muted); font-size:16px; }
-.direct a { text-decoration:none; }
-.direct a:hover { text-decoration:underline; }
-@media (max-width:480px) { .wrap { padding-inline:12px; } .form iframe { height:1250px; } }
-
-h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
-h1 { font-size:clamp(30px,5.5vw,48px); }
-p, li { max-width:40em; }
-li { margin-bottom:8px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
-.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
-.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
-code { font:500 15px "IBM Plex Mono",Consolas,monospace; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
-.list a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; text-decoration:none; color:var(--text); }
-.list a span { display:block; color:var(--muted); font-size:15px; margin-top:4px; }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Second Shift Software">
+<meta property="og:title" content="Is it safe to delete AppData folders?">
+<meta property="og:description" content="Some AppData folders are safe to delete and some hold your saves and sign-ins. What&#x27;s safe to clear, what to leave alone, and how to check first.">
+<meta property="og:url" content="https://secondshift.software/guides/is-it-safe-to-delete-appdata-folders/">
+<meta property="og:image" content="https://secondshift.software/img/og-foldertrace.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 <script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://secondshift.software/guides/"}, {"@type": "ListItem", "position": 2, "name": "Is it safe to delete AppData folders?", "item": "https://secondshift.software/guides/is-it-safe-to-delete-appdata-folders/"}]}, {"@type": "Article", "headline": "Is it safe to delete AppData folders?", "description": "Some AppData folders are safe to delete and some hold your saves and sign-ins. What's safe to clear, what to leave alone, and how to check first.", "datePublished": "2026-11-20", "dateModified": "2026-12-22", "mainEntityOfPage": "https://secondshift.software/guides/is-it-safe-to-delete-appdata-folders/", "image": "https://secondshift.software/img/og-foldertrace.png", "author": {"@type": "Organization", "@id": "https://secondshift.software/#org", "name": "Second Shift Software", "url": "https://secondshift.software/", "logo": "https://secondshift.software/img/apple-touch-icon.png"}, "publisher": {"@id": "https://secondshift.software/#org"}}]}</script>
 </head>
-<body>
-<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
-<main class="wrap">
-  <p class="label">Guide</p>
-  <h1>Is it safe to delete AppData folders?</h1>
+<body class="is-folder">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#f2a93b" stroke-width="2.4"/><path d="M15 7v8l5.5 4" fill="none" stroke="#e6e9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Second Shift Software</a><nav aria-label="Main"><a class=w href="/foldertrace/">FolderTrace</a><a class=w href="/droptrace/">DropTrace</a><a class=w href="/hitchtrace/beta/">HitchTrace</a><a href="/appdata/">Folder<span class="lg"> lookup</span><span class="sm">s</span></a><a href="/guides/" aria-current=page>Guides</a></nav></div></header>
+<main id="main">
+<div class="field"><div class="wrap">
+<p class="crumb"><a href="/guides/">Guides</a></p>
+<h1>Is it safe to delete AppData folders?</h1>
+<p class="answer">Some of them. Temp is safe to clear, and so is a folder from a program you've uninstalled and don't want back. Never delete the whole AppData folder.</p><p class="answer">The hard part is telling which folder belongs to what, so look it up before you delete it.</p>
+<p class="nudge">Want it done for you? <a href="/foldertrace/">FolderTrace checks every folder, free</a>.</p>
+</div></div>
+<article class="wrap body">
+<h2>What's usually safe</h2>
+<ul>
+<li><strong><a href="/appdata/temp/">Temp</a>,</strong> once you close your programs. Skip any file Windows says is in use.</li>
+<li><strong>Caches that rebuild themselves,</strong> like <a href="/appdata/d3dscache/">D3DSCache</a> and <a href="/appdata/nvidia-dxcache/">NVIDIA's DXCache</a>.</li>
+<li><strong>A folder from a program you're sure you uninstalled,</strong> as long as it doesn't have saves or files you want to keep.</li>
+</ul>
+<h2>What to leave alone</h2>
+<ul>
+<li><strong>Anything from Windows or a driver,</strong> such as the Microsoft, NVIDIA or Intel folders. A few caches inside them are fine to clear, but not the whole folder.</li>
+<li><strong>Folders for programs you still use.</strong> Deleting them can wipe your settings, saved games or sign-ins.</li>
+<li><strong>A folder you can't name.</strong> If you don't know what it is, don't delete it yet.</li>
+</ul>
+<h2>The safe way to clear one</h2>
+<ol>
+<li>Look the folder up in the <a href="/appdata/">AppData folder lookup</a>, or search for the name online. Then check it against your installed apps in Settings.</li>
+<li>Close the program if it's running.</li>
+<li>Move the folder to your desktop instead of deleting it.</li>
+<li>Use the PC for a few days. If nothing breaks, delete it then.</li>
+</ol>
+<p>Don't go by the name alone. Some apps install under a different name than the one in your Start menu, and a lot of games use a code name. <a href="/appdata/tslgame/">TslGame</a> is PUBG, for example.</p>
+<h2>What AppData is, anyway</h2>
+<p>It's a hidden folder inside your user folder where programs keep their files. It has three parts:</p>
+<ul>
+<li><strong>Local</strong> holds things for this PC only, like caches and temporary files. It's usually the biggest.</li>
+<li><strong>LocalLow</strong> is for programs that run with fewer permissions. A lot of games end up here.</li>
+<li><strong>Roaming</strong> holds settings that can follow your account from one PC to another.</li>
+</ul>
+<p>Running low on space? See <a href="/guides/why-is-appdata-so-big/">why AppData gets so big</a> and <a href="/guides/leftover-files-after-uninstalling/">where uninstallers leave folders behind</a>.</p>
 
-  <p class="lede">Sometimes. AppData holds settings and data for the programs on your PC, and some of it is leftover from programs you removed. The trouble is telling which is which.</p>
-  <h2>What AppData is</h2>
-  <p>It is a hidden folder inside your user folder. It has three parts:</p>
-  <ul>
-    <li><strong>Local</strong> holds data for this PC, such as caches and temporary files.</li>
-    <li><strong>LocalLow</strong> holds data for programs that run with lower permissions, such as some browsers' sandboxed content and games.</li>
-    <li><strong>Roaming</strong> holds settings that can follow your account between PCs.</li>
-  </ul>
-  <h2>What is usually safe</h2>
-  <ul>
-    <li>The Windows Temp folder, once you close your programs. Skip files that say they are in use.</li>
-    <li>A folder named after a program you are sure you uninstalled and no longer want.</li>
-  </ul>
-  <h2>What to leave alone</h2>
-  <ul>
-    <li>Anything from Windows or a driver, such as Microsoft, NVIDIA or Intel folders.</li>
-    <li>Folders for programs you still use. Deleting them can reset your settings, saved games or logins.</li>
-    <li>A folder you cannot name. If you do not know it, do not delete it.</li>
-  </ul>
-  <h2>A safer way to clear one</h2>
-  <ol>
-    <li>Look the folder up in the <a href="/appdata/">AppData folder lookup</a>, or search the name online, and check it against your installed apps in Settings.</li>
-    <li>Close the program if it is running.</li>
-    <li>Move the folder to your desktop instead of deleting it.</li>
-    <li>Use the PC for a few days. If nothing breaks, delete it then.</li>
-  </ol>
-  <p>Remember that a folder with a program's name does not always mean the program is gone. Some apps install under a different name than the one in your Start menu.</p>
-  <p>Running low on space? See <a href="/guides/why-is-appdata-so-big/">why AppData gets so big</a> and <a href="/guides/leftover-files-after-uninstalling/">where uninstallers leave folders behind</a>.</p>
-  <h2>Skip the guessing</h2>
-  <p>FolderTrace works this out for you. It labels each folder In use, Likely leftover or Not sure, and shows the evidence behind the label. A "likely leftover" is a judgment, not a promise, so you stay in charge of what gets deleted.</p>
-<div class="card"><p>FolderTrace lists the folders in AppData and Program Files, says which program each one belongs to, and shows the evidence behind every label. It is free on the Microsoft Store.</p><p><a class="btn" href="https://apps.microsoft.com/detail/9NG4J9PKM2WC">Get FolderTrace</a></p></div>
+</article>
+<section class="panel"><div class="wrap"><div>
+<p class="name"><img src="/img/foldertrace-icon.png" width="44" height="44" alt="">FolderTrace</p>
+<h2>Skip the guessing</h2><p>FolderTrace works this out for you. It labels each folder in AppData and Program Files as in use, likely left over or not sure, and shows you why.</p><p>"Likely" means likely, so you decide what goes. Anything you delete goes to the Recycle Bin. It's free, with no ads and no tracking.</p><div class="actions"><a class="btn" href="https://apps.microsoft.com/detail/9NG4J9PKM2WC">Get FolderTrace free</a><a class="link" href="/foldertrace/">See how it works</a></div></div>
+<figure class="shot"><picture><source media="(max-width: 600px)" srcset="/img/foldertrace-why-phone.webp" width="900" height="131"><img src="/img/foldertrace-why.webp" width="1500" height="240" alt="FolderTrace explaining one folder: Spotify doesn&#x27;t show as installed and last changed 14 months ago, so it&#x27;s worth reviewing." loading=lazy></picture><figcaption>Sample data.</figcaption></figure></div></section>
+<div class="wrap more"><h2>Related</h2><div class="rows"><a href="/guides/why-is-appdata-so-big/"><b>Why is my AppData folder so big?</b><span>What usually fills it and what you can clear.</span></a><a href="/guides/leftover-files-after-uninstalling/"><b>How to find leftover files after uninstalling</b><span>Where uninstallers leave folders behind.</span></a></div></div>
 </main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Second Shift Software · A <a href="https://boltr.dev">Boltr</a> company</span>
+    <nav aria-label="Footer"><a href="/foldertrace/">FolderTrace</a><a href="/droptrace/">DropTrace</a><a href="/droptrace-pro/">DropTrace Pro</a><a href="/hitchtrace/beta/">HitchTrace beta</a><a href="/appdata/">Folder lookup</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/feedback/">Feedback</a><a href="/privacy/">Privacy</a><a href="mailto:contact@secondshift.software">contact@secondshift.software</a></nav>
+    <span>This site counts visits with GoatCounter. No cookies, and nothing that identifies you.</span>
+  </div>
+</footer>
 </body>
 </html>

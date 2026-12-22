@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropTrace: free internet outage logger for Windows</title>
+<meta name="description" content="DropTrace logs every internet outage on your Windows PC with its start time, length and likely cause, and saves a PDF for your provider. Free, no tracking.">
+<link rel="canonical" href="https://secondshift.software/droptrace/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Second Shift Software">
+<meta property="og:title" content="DropTrace: free internet outage logger for Windows">
+<meta property="og:description" content="DropTrace logs every internet outage on your Windows PC with its start time, length and likely cause, and saves a PDF for your provider. Free, no tracking.">
+<meta property="og:url" content="https://secondshift.software/droptrace/">
+<meta property="og:image" content="https://secondshift.software/img/og-droptrace.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://secondshift.software/#org", "name": "Second Shift Software", "url": "https://secondshift.software/", "logo": "https://secondshift.software/img/apple-touch-icon.png"}, {"@type": "SoftwareApplication", "name": "DropTrace", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication", "description": "DropTrace logs every internet outage on your Windows PC with its start time, length and likely cause, and saves a PDF for your provider. Free, no tracking.", "url": "https://secondshift.software/droptrace/", "downloadUrl": "https://apps.microsoft.com/detail/9P0S0B1RCX70", "image": "https://secondshift.software/img/droptrace-icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://secondshift.software/#org"}}]}</script>
+</head>
+<body class="is-drop">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#f2a93b" stroke-width="2.4"/><path d="M15 7v8l5.5 4" fill="none" stroke="#e6e9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Second Shift Software</a><nav aria-label="Main"><a class=w href="/foldertrace/">FolderTrace</a><a class=w href="/droptrace/" aria-current=page>DropTrace</a><a class=w href="/hitchtrace/beta/">HitchTrace</a><a href="/appdata/">Folder<span class="lg"> lookup</span><span class="sm">s</span></a><a href="/guides/">Guides</a></nav></div></header>
+<main id="main">
+<div class="field"><div class="wrap"><p class="name"><img src="/img/droptrace-icon.png" width="44" height="44" alt="">DropTrace</p><h1>Know what happened when your internet drops</h1><p class="answer">DropTrace sits in your tray and checks your connection the whole time. When it goes out, it logs when it started, how long it lasted and the likely cause.</p><p class="answer">It's free. No account, no ads and no tracking.</p><div class="actions"><a class="btn" href="https://apps.microsoft.com/detail/9P0S0B1RCX70">Get DropTrace free</a><a class="link" href="https://github.com/FlagPoleOG/DropTrace">See the code</a></div><p class="nudge">For 64-bit Windows 10 and 11, from the Microsoft Store.</p></div></div>
+<article class="wrap body">
+<div class="wide" style="margin-top:32px"><figure class="shot"><picture><source media="(max-width: 600px)" srcset="/img/droptrace-outage-phone.webp" width="900" height="487"><img src="/img/droptrace-outage.webp" width="1500" height="610" alt="DropTrace during an outage. It says the internet provider or modem looks down: the PC and router are answering, but none of 3 public internet servers are." loading=lazy></picture><figcaption>Sample data. It checks your PC, your router, the internet and website lookups.</figcaption></figure><figure class="shot"><picture><source media="(max-width: 600px)" srcset="/img/droptrace-log-phone.webp" width="900" height="333"><img src="/img/droptrace-log.webp" width="1500" height="488" alt="DropTrace&#x27;s outage log, listing when each outage started, how long it lasted and its likely cause, such as the internet provider or the router." loading=lazy></picture><figcaption>Sample data. Every outage gets logged with its likely cause.</figcaption></figure></div>
+<h2>How it decides whose problem it is</h2>
+<ul>
+<li><strong>Your PC has no connection.</strong> It's this PC, its cable or its Wi-Fi.</li>
+<li><strong>Your router stops answering too.</strong> It's most likely the router or your home network.</li>
+<li><strong>Your router answers, but the internet doesn't.</strong> It's most likely your modem or your provider.</li>
+<li><strong>The internet answers, but names don't load.</strong> It's website lookups (DNS).</li>
+</ul>
+<p>These are likely causes, not proof. DropTrace can't tell your modem apart from your provider's network, for example. When it can't tell, it says so.</p>
+<h2>Something to show your provider</h2>
+<p>Save a PDF of the times your router was working but the internet wasn't. It has the dates, times and lengths, which is what support asks for. See <a href="/guides/log-internet-outages-for-your-provider/">how to log outages for your provider</a>.</p>
+<h2>Questions</h2>
+<h3>Will it slow down my internet?</h3>
+<p>No. While it's in the tray it sends a couple of tiny pings every 3 seconds, and a fuller check every 30 seconds.</p>
+<h3>Does it work on Wi-Fi?</h3>
+<p>Yes, on Wi-Fi or a cable.</p>
+<h3>Does it log anything while my PC is off or asleep?</h3>
+<p>No. It can only check while your PC is on, and it doesn't count sleep as an outage.</p>
+<h3>Where does my history go?</h3>
+<p>It stays on your PC. If you make a report, you decide who gets it.</p>
+<h3>What does Pro add?</h3>
+<p><a href="/droptrace-pro/">DropTrace Pro</a> is for when your internet isn't fully out, it's just bad. It tracks packet loss and jitter, shows you which days and hours it acts up, and tests your Wi-Fi, cable, route and lag. It's $15 once. The free version stays free.</p>
+
+<p><a href="/droptrace/privacy.html">DropTrace privacy policy</a></p>
+</article>
+<div class="wrap more"><h2>Look into it yourself</h2><div class="rows"><a href="/guides/internet-dropping-or-router-problem/"><b>Is it your router or your provider?</b><span>Three quick tests that show where the problem is.</span></a><a href="/guides/log-internet-outages-for-your-provider/"><b>How to log outages for your provider</b><span>What to write down so support takes you seriously.</span></a><a href="/guides/wifi-keeps-disconnecting-windows/"><b>Wi-Fi keeps disconnecting on Windows</b><span>Fixes for a PC that keeps dropping off Wi-Fi.</span></a><a href="/guides/ethernet-keeps-disconnecting-windows/"><b>Ethernet keeps disconnecting on Windows</b><span>Cable, port, power saving or driver, and how to tell.</span></a><a href="/guides/internet-drops-same-time-every-day/"><b>Internet drops at the same time every day</b><span>What runs on a schedule and how to find it.</span></a></div></div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Second Shift Software · A <a href="https://boltr.dev">Boltr</a> company</span>
+    <nav aria-label="Footer"><a href="/foldertrace/">FolderTrace</a><a href="/droptrace/">DropTrace</a><a href="/droptrace-pro/">DropTrace Pro</a><a href="/hitchtrace/beta/">HitchTrace beta</a><a href="/appdata/">Folder lookup</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/feedback/">Feedback</a><a href="/privacy/">Privacy</a><a href="mailto:contact@secondshift.software">contact@secondshift.software</a></nav>
+    <span>This site counts visits with GoatCounter. No cookies, and nothing that identifies you.</span>
+  </div>
+</footer>
+</body>
+</html>

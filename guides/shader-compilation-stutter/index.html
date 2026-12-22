@@ -3,77 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Shader compilation stutter happens when a game builds graphics code the first time an effect appears. Why it happens, how to tell it apart from other stutter and what helps.">
+<title>Shader compilation stutter: what it is and what helps</title>
+<meta name="description" content="If a game hitches the first time you see something and runs fine the next time, it&#x27;s likely shader stutter. How to tell, and what helps on Windows.">
 <link rel="canonical" href="https://secondshift.software/guides/shader-compilation-stutter/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<title>Shader compilation stutter: why games hitch the first time you see something · Second Shift Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
-a { color:var(--amber); }
-header { border-bottom:1px solid var(--line); }
-.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
-.bar { padding-block:18px; }
-.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
-main { padding-block:44px 64px; }
-.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
-h1 { font:900 clamp(36px,6vw,56px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
-.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
-.form { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
-.form iframe { display:block; width:100%; height:1100px; border:0; }
-.alt { color:var(--muted); font-size:15px; margin-top:18px; }
-.direct { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 24px; color:var(--muted); font-size:16px; }
-.direct a { text-decoration:none; }
-.direct a:hover { text-decoration:underline; }
-@media (max-width:480px) { .wrap { padding-inline:12px; } .form iframe { height:1250px; } }
-
-h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
-h1 { font-size:clamp(30px,5.5vw,48px); }
-p, li { max-width:40em; }
-li { margin-bottom:8px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
-.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
-.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
-code { font:500 15px "IBM Plex Mono",Consolas,monospace; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
-.list a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; text-decoration:none; color:var(--text); }
-.list a span { display:block; color:var(--muted); font-size:15px; margin-top:4px; }
-.label a { color:inherit; text-decoration:none; }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Second Shift Software">
+<meta property="og:title" content="Shader compilation stutter: what it is and what helps">
+<meta property="og:description" content="If a game hitches the first time you see something and runs fine the next time, it&#x27;s likely shader stutter. How to tell, and what helps on Windows.">
+<meta property="og:url" content="https://secondshift.software/guides/shader-compilation-stutter/">
+<meta property="og:image" content="https://secondshift.software/img/og-hitchtrace.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 <script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://secondshift.software/guides/"}, {"@type": "ListItem", "position": 2, "name": "Shader compilation stutter", "item": "https://secondshift.software/guides/shader-compilation-stutter/"}]}, {"@type": "Article", "headline": "Shader compilation stutter", "description": "If a game hitches the first time you see something and runs fine the next time, it's likely shader stutter. How to tell, and what helps on Windows.", "datePublished": "2026-12-17", "dateModified": "2026-12-22", "mainEntityOfPage": "https://secondshift.software/guides/shader-compilation-stutter/", "image": "https://secondshift.software/img/og-hitchtrace.png", "author": {"@type": "Organization", "@id": "https://secondshift.software/#org", "name": "Second Shift Software", "url": "https://secondshift.software/", "logo": "https://secondshift.software/img/apple-touch-icon.png"}, "publisher": {"@id": "https://secondshift.software/#org"}}]}</script>
 </head>
-<body>
-<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
-<main class="wrap">
-  <p class="label"><a href="/guides/">Guide</a></p>
-  <h1>Shader compilation stutter</h1>
-
-  <p class="lede">If a game hitches the first time you enter an area, cast a spell or see an explosion, and then runs smoothly the next time, you are most likely seeing shader compilation stutter.</p>
-  <h2>What a shader is</h2>
-  <p>Shaders are small programs that tell your graphics card how to draw surfaces, light and effects. Many games, especially DirectX 12 and Vulkan games, turn them into code for your exact graphics card and driver while you play. Building one can take long enough to delay a frame, and you feel that as a hitch.</p>
-  <h2>How to tell it is shader stutter</h2>
-  <ul>
-    <li>The hitch happens the first time something appears and not the second time.</li>
-    <li>It is worst right after a game update or a new graphics driver, because the saved shaders no longer match.</li>
-    <li>It gets better the longer you play the same areas.</li>
-  </ul>
-  <p>If the hitch comes back at a steady rhythm in the same place, it is probably something else. See <a href="/guides/game-stutters-every-few-seconds/">game stutters every few seconds</a>.</p>
-  <h2>What helps</h2>
-  <ul>
-    <li><strong>Let the game build its shaders.</strong> Many games show a shader step on the main menu after an update. Wait for it to finish before you start playing.</li>
-    <li><strong>Leave the shader cache alone.</strong> Windows and your graphics driver save built shaders so they don't need rebuilding. Clearing them, for example the <a href="/appdata/d3dscache/">D3DSCache</a> or <a href="/appdata/nvidia-dxcache/">NVIDIA DXCache</a> folders, frees space but brings the first-time stutter back. Clear them only to fix a broken cache.</li>
-    <li><strong>Give the cache room.</strong> NVIDIA's control panel has a shader cache size setting. If it is set very small, saved shaders get thrown out and rebuilt.</li>
-    <li><strong>Steam's shader pre-caching.</strong> On Steam, turning on shader pre-caching in settings lets Steam download or build some shaders before you play.</li>
-    <li><strong>Avoid updating drivers right before a session.</strong> A new driver usually means every game rebuilds its shaders.</li>
-  </ul>
-<div class="card"><p>HitchTrace watches your game while you play and lines up each hitch with what your PC was doing at that moment: CPU, GPU, memory, disk and the programs running in the background. A free beta for Windows is planned for February 2027.</p><p><a class="btn" href="/hitchtrace/beta/">Join the HitchTrace beta</a></p></div>
-  <h2>Related guides</h2>
-  <div class="list"><a href="/guides/game-stutters-every-few-seconds/">Game stutters every few seconds<span>Background programs, memory, drivers and heat.</span></a><a href="/appdata/d3dscache/">D3DSCache folder<span>What the DirectX shader cache is and whether to clear it.</span></a></div>
+<body class="is-hitch">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#f2a93b" stroke-width="2.4"/><path d="M15 7v8l5.5 4" fill="none" stroke="#e6e9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Second Shift Software</a><nav aria-label="Main"><a class=w href="/foldertrace/">FolderTrace</a><a class=w href="/droptrace/">DropTrace</a><a class=w href="/hitchtrace/beta/">HitchTrace</a><a href="/appdata/">Folder<span class="lg"> lookup</span><span class="sm">s</span></a><a href="/guides/" aria-current=page>Guides</a></nav></div></header>
+<main id="main">
+<div class="field"><div class="wrap">
+<p class="crumb"><a href="/guides/">Guides</a></p>
+<h1>Shader compilation stutter</h1>
+<p class="answer">If a game hitches the first time you enter an area or see an effect, then runs smoothly the next time, it's most likely building shaders.</p><p class="answer">Let the game finish its shader step before you play, and don't clear your shader cache. It usually gets better the more you play.</p>
+<p class="nudge"><a href="/hitchtrace/beta/">HitchTrace</a> will look for the cause while you play. The free beta is planned for February.</p>
+</div></div>
+<article class="wrap body">
+<h2>What's going on</h2>
+<p>Shaders are small programs that tell your graphics card how to draw surfaces, light and effects. They have to be turned into code for your exact card and driver. Some games do part of that while you're playing, and if one takes too long, a frame is late and you feel a hitch.</p>
+<p>It's mostly down to how the game was made. A faster PC helps a bit, but it doesn't make it go away.</p>
+<h2>How to tell it's shaders</h2>
+<ul>
+<li>It hitches the first time something shows up, and not the second time.</li>
+<li>It's worst right after a game update or a new graphics driver, because the saved shaders no longer match.</li>
+<li>It gets better the longer you play the same areas.</li>
+</ul>
+<p>Play the same map twice in a row. If the second run is just as bad, it's something else. See <a href="/guides/game-stutters-every-few-seconds/">game stutters every few seconds</a>.</p>
+<h2>What helps</h2>
+<ul>
+<li><strong>Let the game build its shaders.</strong> Many games show a shader step at the main menu after an update. Wait for it to finish before you start.</li>
+<li><strong>Leave the shader cache alone.</strong> Windows and your graphics driver save finished shaders so they don't have to be built again. Clearing <a href="/appdata/d3dscache/">D3DSCache</a> or <a href="/appdata/nvidia-dxcache/">NVIDIA's DXCache</a> gets you some space back, and brings the stutter back with it. Only do it to fix a game that looks broken or won't start.</li>
+<li><strong>Make sure the cache is on.</strong> In the NVIDIA Control Panel, under Manage 3D settings, check that Shader Cache Size isn't set to Disabled or something tiny.</li>
+<li><strong>Don't update your driver right before you play.</strong> A new driver usually means every game has to build its shaders again, so expect one rougher session.</li>
+<li><strong>Steam's shader pre-caching,</strong> for some games. It covers games that use Vulkan or OpenGL. Most Windows games use DirectX, so it won't do anything for those.</li>
+</ul>
+<h2>Where this comes from</h2>
+<ul class="note"><li><a href="https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem">Epic Games: game engines and shader stuttering</a></li><li><a href="https://www.gamingonlinux.com/2020/05/steam-beta-adds-vulkan-shader-processing/">GamingOnLinux: Steam's shader pre-caching</a></li></ul>
+</article>
+<section class="panel"><div class="wrap"><div>
+<p class="name"><img src="/img/hitchtrace-icon.png" width="44" height="44" alt="">HitchTrace</p>
+<h2>Let HitchTrace look for the cause</h2><p>HitchTrace runs while you play. When your game hitches, it looks at what else your PC was doing right then, tells you the likely cause, and gives you something to try.</p><p>A free beta is planned for February 2027. Leave your email and I'll let you know when it's ready.</p><div class="actions"><a class="btn" href="/hitchtrace/beta/#join">Sign up for the free beta</a><a class="link" href="/hitchtrace/beta/">More about it</a></div></div>
+<figure class="shot"><picture><source media="(max-width: 600px)" srcset="/img/hitchtrace-summary-phone.webp" width="900" height="644"><img src="/img/hitchtrace-summary.webp" width="1500" height="788" alt="HitchTrace after a gaming session with noticeable stutter. It says Windows Defender is the most likely cause and shows a frame time graph with each hitch marked by a dot." loading=lazy></picture><figcaption>Sample data from an early build.</figcaption></figure></div></section>
+<div class="wrap more"><h2>Related</h2><div class="rows"><a href="/guides/game-stutters-every-few-seconds/"><b>Game stutters every few seconds</b><span>How to find what's causing a regular hitch.</span></a><a href="/appdata/d3dscache/"><b>D3DSCache folder</b><span>What it is and when to clear it.</span></a><a href="/appdata/nvidia-dxcache/"><b>NVIDIA\DXCache folder</b><span>What it is and when to clear it.</span></a></div></div>
 </main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Second Shift Software · A <a href="https://boltr.dev">Boltr</a> company</span>
+    <nav aria-label="Footer"><a href="/foldertrace/">FolderTrace</a><a href="/droptrace/">DropTrace</a><a href="/droptrace-pro/">DropTrace Pro</a><a href="/hitchtrace/beta/">HitchTrace beta</a><a href="/appdata/">Folder lookup</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/feedback/">Feedback</a><a href="/privacy/">Privacy</a><a href="mailto:contact@secondshift.software">contact@secondshift.software</a></nav>
+    <span>This site counts visits with GoatCounter. No cookies, and nothing that identifies you.</span>
+  </div>
+</footer>
 </body>
 </html>

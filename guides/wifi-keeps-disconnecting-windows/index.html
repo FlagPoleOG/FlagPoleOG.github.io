@@ -3,79 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="If your Wi-Fi keeps dropping on a Windows 10 or 11 PC, these fixes cover the usual causes: power saving, drivers, the 2.4 and 5 GHz bands, interference and the router.">
+<title>Wi-Fi keeps disconnecting on Windows 11 or 10</title>
+<meta name="description" content="Wi-Fi keeps dropping on your Windows 11 or 10 PC? Check if it&#x27;s only this PC, see what Windows recorded, then try these fixes, easiest first.">
 <link rel="canonical" href="https://secondshift.software/guides/wifi-keeps-disconnecting-windows/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<title>Wi-Fi keeps disconnecting on Windows 11 or 10? Fixes to try · Second Shift Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
-a { color:var(--amber); }
-header { border-bottom:1px solid var(--line); }
-.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
-.bar { padding-block:18px; }
-.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
-main { padding-block:44px 64px; }
-.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
-h1 { font:900 clamp(36px,6vw,56px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
-.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
-.form { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
-.form iframe { display:block; width:100%; height:1100px; border:0; }
-.alt { color:var(--muted); font-size:15px; margin-top:18px; }
-.direct { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 24px; color:var(--muted); font-size:16px; }
-.direct a { text-decoration:none; }
-.direct a:hover { text-decoration:underline; }
-@media (max-width:480px) { .wrap { padding-inline:12px; } .form iframe { height:1250px; } }
-
-h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
-h1 { font-size:clamp(30px,5.5vw,48px); }
-p, li { max-width:40em; }
-li { margin-bottom:8px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
-.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
-.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
-code { font:500 15px "IBM Plex Mono",Consolas,monospace; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
-.list a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; text-decoration:none; color:var(--text); }
-.list a span { display:block; color:var(--muted); font-size:15px; margin-top:4px; }
-.label a { color:inherit; text-decoration:none; }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Second Shift Software">
+<meta property="og:title" content="Wi-Fi keeps disconnecting on Windows 11 or 10">
+<meta property="og:description" content="Wi-Fi keeps dropping on your Windows 11 or 10 PC? Check if it&#x27;s only this PC, see what Windows recorded, then try these fixes, easiest first.">
+<meta property="og:url" content="https://secondshift.software/guides/wifi-keeps-disconnecting-windows/">
+<meta property="og:image" content="https://secondshift.software/img/og-droptrace.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 <script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://secondshift.software/guides/"}, {"@type": "ListItem", "position": 2, "name": "Wi-Fi keeps disconnecting on Windows", "item": "https://secondshift.software/guides/wifi-keeps-disconnecting-windows/"}]}, {"@type": "Article", "headline": "Wi-Fi keeps disconnecting on Windows", "description": "Wi-Fi keeps dropping on your Windows 11 or 10 PC? Check if it's only this PC, see what Windows recorded, then try these fixes, easiest first.", "datePublished": "2026-12-11", "dateModified": "2026-12-22", "mainEntityOfPage": "https://secondshift.software/guides/wifi-keeps-disconnecting-windows/", "image": "https://secondshift.software/img/og-droptrace.png", "author": {"@type": "Organization", "@id": "https://secondshift.software/#org", "name": "Second Shift Software", "url": "https://secondshift.software/", "logo": "https://secondshift.software/img/apple-touch-icon.png"}, "publisher": {"@id": "https://secondshift.software/#org"}}]}</script>
 </head>
-<body>
-<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
-<main class="wrap">
-  <p class="label"><a href="/guides/">Guide</a></p>
-  <h1>Wi-Fi keeps disconnecting on Windows</h1>
-
-  <p class="lede">First check whether it's only this PC. If phones and other devices on the same Wi-Fi drop at the same moment, the problem is the router or the connection, not Windows.</p>
-  <p>If everything drops together, start with <a href="/guides/internet-dropping-or-router-problem/">Internet dropping: your router or your provider?</a> If only this PC drops, keep reading.</p>
-  <h2>See what Windows recorded</h2>
-  <p>Windows keeps its own record of Wi-Fi connections. Press the Windows key, type <code>cmd</code>, right-click Command Prompt and choose Run as administrator. Then run:</p>
-  <p><code>netsh wlan show wlanreport</code></p>
-  <p>It saves a report of the last three days of Wi-Fi events and prints where it saved it. Open the file in your browser and look at the Disconnect Reasons section.</p>
-  <h2>Fixes to try, easiest first</h2>
-  <ol>
-    <li><strong>Restart the modem and router.</strong> Unplug both, wait at least 30 seconds, plug the modem in and wait for its lights to settle, then plug the router back in.</li>
-    <li><strong>Forget the network and rejoin.</strong> Open Settings, then Network &amp; internet, then Wi-Fi, then Manage known networks. Select your network, choose Forget, and connect again with the password.</li>
-    <li><strong>Try the other band.</strong> If your router shows a 2.4 GHz and a 5 GHz network, try the one you're not on. 5 GHz is faster but doesn't reach as far through walls. 2.4 GHz reaches further but is more crowded, and a running microwave can disrupt it.</li>
-    <li><strong>Turn off Wi-Fi power saving.</strong> In Control Panel, open Hardware and Sound, then Power Options, then Change plan settings, then Change advanced power settings. Under Wireless Adapter Settings, set Power Saving Mode to Maximum Performance. Some newer PCs hide this setting.</li>
-    <li><strong>Update or reinstall the Wi-Fi driver.</strong> Download the latest driver from your PC maker or adapter maker first. Then open Device Manager, expand Network adapters, right-click your Wi-Fi adapter and choose Uninstall device. Tick the box to remove the driver, uninstall, and restart. Windows reinstalls it.</li>
-    <li><strong>Reset network settings.</strong> As a last step, open Settings, then Network &amp; internet, then Advanced network settings, then Network reset. You may need to reinstall VPN software afterwards.</li>
-  </ol>
-  <p>Microsoft also suggests unticking "Allow the computer to turn off this device to save power" on the adapter's Power Management tab in Device Manager. Intel says that box has no effect on its own Wi-Fi adapters, so on an Intel adapter the power plan setting above is the one that matters.</p>
-  <h2>If it drops after sleep</h2>
-  <p>Wi-Fi that's gone after the PC wakes up usually points to power saving or the driver. Steps 4 and 5 are the ones to try.</p>
-  <h2>Check whether the fix worked</h2>
-  <p>Short drops are easy to miss. Keep a record of when each one starts and how long it lasts, before and after each fix. Change one thing at a time, so you know which fix helped.</p>
-<div class="card"><p>DropTrace checks your PC, router and internet every few seconds in the background and logs each drop with its start time, length and likely cause. You can see whether the drop was on this PC's connection, at the router or beyond it, and whether a fix made the drops stop. It's free on the Microsoft Store.</p><p><a class="btn" href="https://apps.microsoft.com/detail/9P0S0B1RCX70">Get DropTrace</a></p></div>
-  <h2>Related guides</h2>
-  <div class="list"><a href="/guides/ethernet-keeps-disconnecting-windows/">Ethernet keeps disconnecting on Windows<span>Cable, port, power saving or driver: how to tell.</span></a><a href="/guides/internet-dropping-or-router-problem/">Internet dropping: your router or your provider?<span>Three tests that show where the problem is.</span></a></div>
+<body class="is-drop">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#f2a93b" stroke-width="2.4"/><path d="M15 7v8l5.5 4" fill="none" stroke="#e6e9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Second Shift Software</a><nav aria-label="Main"><a class=w href="/foldertrace/">FolderTrace</a><a class=w href="/droptrace/">DropTrace</a><a class=w href="/hitchtrace/beta/">HitchTrace</a><a href="/appdata/">Folder<span class="lg"> lookup</span><span class="sm">s</span></a><a href="/guides/" aria-current=page>Guides</a></nav></div></header>
+<main id="main">
+<div class="field"><div class="wrap">
+<p class="crumb"><a href="/guides/">Guides</a></p>
+<h1>Wi-Fi keeps disconnecting on Windows</h1>
+<p class="answer">First check if it's only this PC. If your phone drops off the same Wi-Fi at the same moment, the problem is the router or the connection, not Windows.</p><p class="answer">If it's only this PC, restart the router, forget the network and rejoin it, then update the Wi-Fi driver.</p>
+<p class="nudge">Want it done for you? <a href="/droptrace/">DropTrace logs every drop, free</a>.</p>
+</div></div>
+<article class="wrap body">
+<p>If everything in the house drops together, start with <a href="/guides/internet-dropping-or-router-problem/">is it your router or your provider?</a> If it's only this PC, keep reading.</p>
+<h2>See what Windows recorded</h2>
+<p>Windows keeps its own record of Wi-Fi connections. Press the Windows key, type <code>cmd</code>, right-click Command Prompt and choose Run as administrator. Then run:</p>
+<p><code>netsh wlan show wlanreport</code></p>
+<p>It saves a report of the last three days and tells you where it put it. Open that file in your browser and look at the Disconnect Reasons part.</p>
+<h2>Fixes to try, easiest first</h2>
+<ol>
+<li><strong>Restart the modem and router.</strong> Unplug both and wait at least 30 seconds. Plug the modem in, wait for its lights to settle, then plug the router back in.</li>
+<li><strong>Forget the network and rejoin.</strong> Open Settings, then Network &amp; internet, then Wi-Fi, then Manage known networks. Pick your network, choose Forget, and connect again with the password.</li>
+<li><strong>Try the other band.</strong> If your router shows a 2.4 GHz and a 5 GHz network, try the one you're not on. 5 GHz is faster but doesn't get through walls as well. 2.4 GHz reaches further but it's more crowded, and a running microwave can mess with it.</li>
+<li><strong>Update or reinstall the Wi-Fi driver.</strong> Download the latest driver from your PC maker or adapter maker first, so you have it if the Wi-Fi doesn't come back. Then open Device Manager, expand Network adapters, right-click your Wi-Fi adapter and choose Uninstall device. Tick the box to remove the driver, uninstall, and restart. Windows puts a driver back on its own.</li>
+<li><strong>Turn off Wi-Fi power saving, as a test.</strong> In Control Panel, open Hardware and Sound, then Power Options, then Change plan settings, then Change advanced power settings. Under Wireless Adapter Settings, set Power Saving Mode to Maximum Performance. Some newer PCs hide this. If it doesn't help, put it back.</li>
+<li><strong>Reset network settings.</strong> Save this one for last. Open Settings, then Network &amp; internet, then Advanced network settings, then Network reset. You'll have to enter your Wi-Fi password again, and you may need to reinstall VPN software.</li>
+</ol>
+<h2>If you have an Intel Wi-Fi card</h2>
+<p>You'll see a lot of advice to untick "Allow the computer to turn off this device to save power" in Device Manager. Intel says that box doesn't affect Wi-Fi power management on its adapters, and to leave it ticked. Intel also recommends leaving the wireless power settings at their defaults. So on an Intel card, go for the driver first and only use step 5 as a test.</p>
+<h2>If it drops after sleep</h2>
+<p>Wi-Fi that's gone after the PC wakes up usually comes down to the driver or power saving. Steps 4 and 5 are the ones to try.</p>
+<h2>Check if the fix worked</h2>
+<p>Change one thing at a time so you know which one helped. Short drops are easy to miss, so keep a record of when each one starts and how long it lasts, before and after.</p>
+<h2>Where this comes from</h2>
+<ul class="note"><li><a href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/analyze-the-wireless-network-report">Microsoft: analyze the wireless network report</a></li><li><a href="https://www.intel.com/content/www/us/en/support/articles/000005879/wireless/legacy-intel-wireless-products.html">Intel: power settings for its Wi-Fi adapters</a></li></ul>
+</article>
+<section class="panel"><div class="wrap"><div>
+<p class="name"><img src="/img/droptrace-icon.png" width="44" height="44" alt="">DropTrace</p>
+<h2>Let your PC keep the log</h2><p>DropTrace sits in your tray and checks your PC, router and internet the whole time. When something drops, it logs when it started, how long it lasted and the likely cause.</p><p>Your history stays on your PC. It's free, with no ads and no tracking.</p><div class="actions"><a class="btn" href="https://apps.microsoft.com/detail/9P0S0B1RCX70">Get DropTrace free</a><a class="link" href="/droptrace/">See how it works</a></div></div>
+<figure class="shot"><picture><source media="(max-width: 600px)" srcset="/img/droptrace-log-phone.webp" width="900" height="333"><img src="/img/droptrace-log.webp" width="1500" height="488" alt="DropTrace&#x27;s outage log, listing when each outage started, how long it lasted and its likely cause, such as the internet provider or the router." loading=lazy></picture><figcaption>Sample data.</figcaption></figure></div></section>
+<div class="wrap more"><h2>Related</h2><div class="rows"><a href="/guides/internet-dropping-or-router-problem/"><b>Is it your router or your provider?</b><span>Three quick tests that show where the problem is.</span></a><a href="/guides/ethernet-keeps-disconnecting-windows/"><b>Ethernet keeps disconnecting on Windows</b><span>Cable, port, power saving or driver, and how to tell.</span></a></div></div>
 </main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Second Shift Software · A <a href="https://boltr.dev">Boltr</a> company</span>
+    <nav aria-label="Footer"><a href="/foldertrace/">FolderTrace</a><a href="/droptrace/">DropTrace</a><a href="/droptrace-pro/">DropTrace Pro</a><a href="/hitchtrace/beta/">HitchTrace beta</a><a href="/appdata/">Folder lookup</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/feedback/">Feedback</a><a href="/privacy/">Privacy</a><a href="mailto:contact@secondshift.software">contact@secondshift.software</a></nav>
+    <span>This site counts visits with GoatCounter. No cookies, and nothing that identifies you.</span>
+  </div>
+</footer>
 </body>
 </html>

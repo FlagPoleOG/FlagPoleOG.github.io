@@ -19,9 +19,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Second Shift Software: FolderTrace, DropTrace and HitchTrace">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 /* One trace line runs through three color fields, one per app. Each app keeps its color all the way down the page. */
 :root {
@@ -46,6 +46,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .mark svg { flex: none; }
 nav { display: flex; flex: none; white-space: nowrap; gap: 26px; font-size: 16px; }
 nav a { text-decoration: none; padding-block: 10px; }
+nav .sm { display: none; }
 nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
 .hero { padding-block: 56px 52px; }
@@ -133,8 +134,9 @@ footer .wrap { display: grid; gap: 8px; }
   body { font-size: 16px; }
   .mark { font-size: 15px; gap: 9px; }
   .mark svg { width: 26px; height: 26px; }
-  nav { gap: 16px; font-size: 15px; }
-  nav .wide { display: none; }
+  nav { gap: 14px; font-size: 15px; }
+  nav .wide, nav .lg { display: none; }
+  nav .sm { display: inline; }
   header .wrap { padding-block: 8px; gap: 12px; }
   .hero { padding-block: 28px 32px; }
   h1 { font-size: min(10vw, 60px); }
@@ -189,7 +191,7 @@ footer .wrap { display: grid; gap: 8px; }
    "operatingSystem": "Windows",
    "applicationCategory": "UtilitiesApplication",
    "description": "Logs every internet outage with its start time, length and likely cause (this PC, your router, your provider, or website lookups), and builds a report you can send your provider.",
-   "url": "https://apps.microsoft.com/detail/9P0S0B1RCX70",
+   "url": "https://secondshift.software/droptrace/",
    "downloadUrl": "https://apps.microsoft.com/detail/9P0S0B1RCX70",
    "image": "https://secondshift.software/img/droptrace-icon.png",
    "offers": {
@@ -207,7 +209,7 @@ footer .wrap { display: grid; gap: 8px; }
    "operatingSystem": "Windows",
    "applicationCategory": "UtilitiesApplication",
    "description": "Everything in DropTrace plus packet loss and jitter tracking, Pattern Finder, Wi-Fi, route, cable and lag tests, and a Provider Claim Kit.",
-   "url": "https://apps.microsoft.com/detail/9PDG877VL6GP",
+   "url": "https://secondshift.software/droptrace-pro/",
    "downloadUrl": "https://apps.microsoft.com/detail/9PDG877VL6GP",
    "image": "https://secondshift.software/img/droptrace-pro-icon.png",
    "offers": {
@@ -225,7 +227,7 @@ footer .wrap { display: grid; gap: 8px; }
    "operatingSystem": "Windows",
    "applicationCategory": "UtilitiesApplication",
    "description": "Tells you which program each AppData folder belongs to, labels them In use, Likely leftover or Not sure with the evidence, and sends folders you check to the Recycle Bin.",
-   "url": "https://apps.microsoft.com/detail/9NG4J9PKM2WC",
+   "url": "https://secondshift.software/foldertrace/",
    "downloadUrl": "https://apps.microsoft.com/detail/9NG4J9PKM2WC",
    "image": "https://secondshift.software/img/foldertrace-icon.png",
    "offers": {
@@ -255,8 +257,8 @@ footer .wrap { display: grid; gap: 8px; }
       <a class="wide" href="#foldertrace">FolderTrace</a>
       <a class="wide" href="#droptrace">DropTrace</a>
       <a class="wide" href="#hitchtrace">HitchTrace</a>
+      <a href="/appdata/">Folder<span class="lg"> lookup</span><span class="sm">s</span></a>
       <a href="/guides/">Guides</a>
-      <a class="wide" href="/feedback/">Feedback</a>
     </nav>
   </div>
 </header>
@@ -317,6 +319,7 @@ footer .wrap { display: grid; gap: 8px; }
         </ul>
         <div class="actions">
           <a class="btn" href="https://apps.microsoft.com/detail/9NG4J9PKM2WC">Get FolderTrace free</a>
+          <a class="link" href="/foldertrace/">How it works</a>
           <a class="link" href="https://github.com/FlagPoleOG/FolderTrace">See the code</a>
         </div>
       </div>
@@ -341,6 +344,7 @@ footer .wrap { display: grid; gap: 8px; }
         </ul>
         <div class="actions">
           <a class="btn" href="https://apps.microsoft.com/detail/9P0S0B1RCX70">Get DropTrace free</a>
+          <a class="link" href="/droptrace/">How it works</a>
           <a class="link" href="https://github.com/FlagPoleOG/DropTrace">See the code</a>
         </div>
       </div>
@@ -358,6 +362,7 @@ footer .wrap { display: grid; gap: 8px; }
           <p><b>$15 once. No subscription.</b></p>
           <div class="actions">
             <a class="btn" href="https://apps.microsoft.com/detail/9PDG877VL6GP">Get Pro on Microsoft Store</a>
+            <a class="link" href="/droptrace-pro/">What you get</a>
             <a class="link" href="https://ko-fi.com/s/f96d651ce3">Buy it on Ko-fi</a>
           </div>
         </div>

@@ -3,77 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Plain guides for Windows users: why your internet, Wi-Fi or Ethernet keeps dropping, why AppData gets so big, which folders are safe to delete, and why games stutter.">
+<title>Windows guides: folders, internet drops, game stutter</title>
+<meta name="description" content="Short Windows guides: what&#x27;s in AppData and what you can delete, why your internet, Wi-Fi or Ethernet keeps dropping, and why games stutter.">
 <link rel="canonical" href="https://secondshift.software/guides/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<title>Windows guides · Second Shift Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root { --ink:#0d1117; --panel:#151b24; --line:#263041; --text:#e6e9ef; --muted:#8d97a8; --amber:#f2a93b; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--ink); color:var(--text); font:400 17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
-a { color:var(--amber); }
-header { border-bottom:1px solid var(--line); }
-.wrap { max-width:760px; margin:0 auto; padding-inline:20px; }
-.bar { padding-block:18px; }
-.bar a { color:var(--text); text-decoration:none; font:800 14px/1 "Archivo",Arial,sans-serif; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; }
-main { padding-block:44px 64px; }
-.label { font:500 13px/1 "IBM Plex Mono",Consolas,monospace; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin:0 0 16px; }
-h1 { font:900 clamp(36px,6vw,56px)/1 "Archivo",Arial,sans-serif; font-stretch:70%; text-transform:uppercase; margin:0 0 14px; }
-.lede { color:var(--muted); margin:0 0 28px; max-width:36em; }
-.form { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
-.form iframe { display:block; width:100%; height:1100px; border:0; }
-.alt { color:var(--muted); font-size:15px; margin-top:18px; }
-.direct { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 24px; color:var(--muted); font-size:16px; }
-.direct a { text-decoration:none; }
-.direct a:hover { text-decoration:underline; }
-@media (max-width:480px) { .wrap { padding-inline:12px; } .form iframe { height:1250px; } }
-
-h2 { font:800 22px/1.2 "Archivo",Arial,sans-serif; font-stretch:90%; text-transform:uppercase; margin:36px 0 10px; }
-h1 { font-size:clamp(30px,5.5vw,48px); }
-p, li { max-width:40em; }
-li { margin-bottom:8px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:28px 0; }
-.card p { margin:0 0 12px; } .card p:last-child { margin:0; }
-.btn { display:inline-block; background:var(--amber); color:#1a1205; font-weight:600; text-decoration:none; padding:10px 16px; border-radius:8px; }
-code { font:500 15px "IBM Plex Mono",Consolas,monospace; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
-.list a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; text-decoration:none; color:var(--text); }
-.list a span { display:block; color:var(--muted); font-size:15px; margin-top:4px; }
-</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Second Shift Software">
+<meta property="og:title" content="Windows guides: folders, internet drops, game stutter">
+<meta property="og:description" content="Short Windows guides: what&#x27;s in AppData and what you can delete, why your internet, Wi-Fi or Ethernet keeps dropping, and why games stutter.">
+<meta property="og:url" content="https://secondshift.software/guides/">
+<meta property="og:image" content="https://secondshift.software/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 <script data-goatcounter="https://flagpoleog.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-<header><div class="wrap bar"><a href="/">Second Shift Software</a></div></header>
-<main class="wrap">
-  <p class="label">Guides</p>
-  <h1>Windows guides</h1>
-
-  <p class="lede">Short, practical guides from the person who builds the apps.</p>
-  <h2>Internet dropping</h2>
-  <div class="list">
-    <a href="/guides/internet-dropping-or-router-problem/">Internet dropping: your router or your provider?<span>Three tests that show where the problem is.</span></a>
-    <a href="/guides/wifi-keeps-disconnecting-windows/">Wi-Fi keeps disconnecting on Windows<span>Fixes for a PC that keeps dropping off Wi-Fi.</span></a>
-    <a href="/guides/ethernet-keeps-disconnecting-windows/">Ethernet keeps disconnecting on Windows<span>Cable, port, power saving or driver: how to tell.</span></a>
-    <a href="/guides/internet-drops-same-time-every-day/">Internet drops at the same time every day<span>What runs on a schedule and how to find it.</span></a>
-    <a href="/guides/log-internet-outages-for-your-provider/">How to log outages for your provider<span>What to write down so support takes you seriously.</span></a>
-  </div>
-  <h2>AppData and cleanup</h2>
-  <div class="list">
-    <a href="/guides/is-it-safe-to-delete-appdata-folders/">Is it safe to delete AppData folders?<span>What each folder is and how to tell a leftover.</span></a>
-    <a href="/guides/why-is-appdata-so-big/">Why is my AppData folder so big?<span>What usually fills it and what you can clear.</span></a>
-    <a href="/guides/leftover-files-after-uninstalling/">How to find leftover files after uninstalling a program<span>Where uninstallers leave folders behind.</span></a>
-    <a href="/appdata/">AppData folder lookup<span>What a specific folder is and whether you can delete it.</span></a>
-  </div>
-  <h2>Game stutter</h2>
-  <div class="list">
-    <a href="/guides/game-stutters-every-few-seconds/">Game stutters every few seconds<span>How to find what is causing a regular hitch.</span></a>
-    <a href="/guides/shader-compilation-stutter/">Shader compilation stutter<span>Why a game hitches the first time you see something.</span></a>
-  </div>
-
+<body class="is-plain">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#f2a93b" stroke-width="2.4"/><path d="M15 7v8l5.5 4" fill="none" stroke="#e6e9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Second Shift Software</a><nav aria-label="Main"><a class=w href="/foldertrace/">FolderTrace</a><a class=w href="/droptrace/">DropTrace</a><a class=w href="/hitchtrace/beta/">HitchTrace</a><a href="/appdata/">Folder<span class="lg"> lookup</span><span class="sm">s</span></a><a href="/guides/" aria-current=page>Guides</a></nav></div></header>
+<main id="main">
+<div class="field"><div class="wrap"><h1>Windows guides</h1><p class="answer">Short guides for when your PC is acting up. Each one starts with the answer, then shows you how to check it yourself.</p></div></div>
+<div class="wrap more">
+<h2>Folders and disk space</h2><div class="rows"><a href="/appdata/"><b>AppData folder lookup</b><span>What a folder is and if you can delete it. 52 so far.</span></a><a href="/guides/is-it-safe-to-delete-appdata-folders/"><b>Is it safe to delete AppData folders?</b><span>What's safe, what isn't, and how to tell a leftover.</span></a><a href="/guides/why-is-appdata-so-big/"><b>Why is my AppData folder so big?</b><span>What usually fills it and what you can clear.</span></a><a href="/guides/leftover-files-after-uninstalling/"><b>How to find leftover files after uninstalling</b><span>Where uninstallers leave folders behind.</span></a></div>
+<h2>Internet drops</h2><div class="rows"><a href="/guides/internet-dropping-or-router-problem/"><b>Is it your router or your provider?</b><span>Three quick tests that show where the problem is.</span></a><a href="/guides/log-internet-outages-for-your-provider/"><b>How to log outages for your provider</b><span>What to write down so support takes you seriously.</span></a><a href="/guides/wifi-keeps-disconnecting-windows/"><b>Wi-Fi keeps disconnecting on Windows</b><span>Fixes for a PC that keeps dropping off Wi-Fi.</span></a><a href="/guides/ethernet-keeps-disconnecting-windows/"><b>Ethernet keeps disconnecting on Windows</b><span>Cable, port, power saving or driver, and how to tell.</span></a><a href="/guides/internet-drops-same-time-every-day/"><b>Internet drops at the same time every day</b><span>What runs on a schedule and how to find it.</span></a></div>
+<h2>Game stutter</h2><div class="rows"><a href="/guides/game-stutters-every-few-seconds/"><b>Game stutters every few seconds</b><span>How to find what's causing a regular hitch.</span></a><a href="/guides/shader-compilation-stutter/"><b>Shader compilation stutter</b><span>Why a game hitches the first time you see something.</span></a></div>
+</div>
 </main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Second Shift Software · A <a href="https://boltr.dev">Boltr</a> company</span>
+    <nav aria-label="Footer"><a href="/foldertrace/">FolderTrace</a><a href="/droptrace/">DropTrace</a><a href="/droptrace-pro/">DropTrace Pro</a><a href="/hitchtrace/beta/">HitchTrace beta</a><a href="/appdata/">Folder lookup</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/feedback/">Feedback</a><a href="/privacy/">Privacy</a><a href="mailto:contact@secondshift.software">contact@secondshift.software</a></nav>
+    <span>This site counts visits with GoatCounter. No cookies, and nothing that identifies you.</span>
+  </div>
+</footer>
 </body>
 </html>
